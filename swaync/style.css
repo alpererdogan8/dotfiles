@@ -6,32 +6,32 @@
 /* -----------------------------------------------------------------------------
    Color Variables
    ----------------------------------------------------------------------------- */
-@define-color cc-bg              black;
-@define-color text-color         #ffffff;
+@define-color cc-bg black;
+@define-color text-color #ffffff;
 
 /* Accent / brand colors */
-@define-color blue-light         #7e9cd8;
-@define-color blue-base          #7e9cd8;
-@define-color green-base         #98bb6c;
-@define-color green-border       #76946a;
-@define-color red-base           #c34043;
-@define-color red-hover          #e46876;
+@define-color blue-light #7e9cd8;
+@define-color blue-base #7e9cd8;
+@define-color green-base #98bb6c;
+@define-color green-border #76946a;
+@define-color red-base #c34043;
+@define-color red-hover #e46876;
 
 /* Beige / neutral tones (Kanagawa palette) */
-@define-color beige-light        #dcd7ba;
-@define-color beige-close        #dcd7ba;
-@define-color beige-close-hover  #dcd7ba;
-@define-color beige-secondary    #dcd7ba;
+@define-color beige-light #dcd7ba;
+@define-color beige-close #dcd7ba;
+@define-color beige-close-hover #dcd7ba;
+@define-color beige-secondary #dcd7ba;
 
 /* Gray scale */
-@define-color gray-accent              rgba(31, 31, 31, 1);
-@define-color gray-dark-transparent    rgba(22, 22, 22, 0.055);
-@define-color gray-dark-hover          rgba(99, 99, 99, 0.466);
-@define-color gray-very-dark           #1b1b1b;
-@define-color gray-disabled            #828282;
+@define-color gray-accent rgba(31, 31, 31, 1);
+@define-color gray-dark-transparent rgba(22, 22, 22, 0.055);
+@define-color gray-dark-hover rgba(99, 99, 99, 0.466);
+@define-color gray-very-dark #1b1b1b;
+@define-color gray-disabled #828282;
 
 /* Dark background shades */
-@define-color dark-blue-black    #11111b;
+@define-color dark-blue-black #11111b;
 
 /* =============================================================================
    Global Reset / Base Styles
@@ -46,7 +46,8 @@
    ============================================================================= */
 .control-center {
   background: @cc-bg;
-  border-radius: 6px;
+  border-radius: 8px;
+  border: 1px solid @dark-blue-black ;
   padding: 0;
   margin: 0;
 }
@@ -401,7 +402,7 @@
    Widget — Buttons Grid
    ============================================================================= */
 .widget-buttons-grid {
-  background-color: rgba(57, 64, 80, 0.63);
+  background-color: rgba(57, 64, 80, 0.40);
   border-top: none;
   font-size: 1rem;
   padding: 10px;
