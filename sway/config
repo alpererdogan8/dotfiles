@@ -33,6 +33,7 @@ for_window [class="^.*"] border pixel 2
 # settings). Sticky keeps it on screen across workspace switches, and focus
 # makes sure it takes the keyboard whenever it is shown.
 for_window [app_id="vicinae"] sticky enable, focus
+for_window [app_id="vicinae"] border pixel 0
 
 gaps inner 3
 smart_gaps on
@@ -55,11 +56,6 @@ exec uwsm app -s b -- vicinae server
 
 # cliphist stores an entry on every clipboard change
 exec wl-paste --watch cliphist store
-
-# --start forks and exits at once, so it must not be wrapped in `uwsm app --`.
-# Only the ssh component is added here; pkcs11/secrets come from Fedora's
-# systemd user socket service.
-exec "gnome-keyring-daemon --start --components=pkcs11,secrets,ssh"
 
 ### Idle configuration
 # Handled by /usr/share/sway/config.d/20-swayidle.conf.
