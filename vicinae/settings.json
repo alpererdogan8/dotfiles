@@ -26,25 +26,25 @@
    },
    "theme": {
       "dark": {
-         "name": "vicinae-dark",
-         "icon_theme": "Breeze Dark"
+         "name": "kanagawa",
+         "icon_theme": "Hicolor"
       }
    },
    "telemetry": {
       "system_info": false
    },
    "launcher_window": {
-      "rounding": 0,
+      "rounding": 6,
       "opacity": 1,
       "client_side_decorations": {
-         "enabled": false,
+         "enabled": true,
          "border_width": 0,
          "shadow_size": 1
       },
       "compact_mode": {
          "enabled": true
       },
-      "floating_status_bar": false,
+      "floating_status_bar": true,
       "layer_shell": {
          "layer": "overlay",
          "keyboard_interactivity": "on_demand",
@@ -52,20 +52,125 @@
       }
    },
    "favorites": [
-      "applications:helium",
-      "clipboard:history"
+      "applications:helium"
    ],
    "providers": {
+      "@Gelei/store.vicinae.bluetooth": {
+         "entrypoints": {
+            "bluetooth-off": {
+               "alias": "bt:off"
+            },
+            "bluetooth-on": {
+               "alias": "bt:on"
+            },
+            "devices": {
+               "alias": "bt:devices"
+            },
+            "discoverable": {
+               "alias": "bt:discovery"
+            },
+            "scan": {
+               "alias": "bt:scan"
+            }
+         }
+      },
+      "@c4n4m1/store.vicinae.zoxide-recent-directories": {
+         "preferences": {
+            "application": "org.gnome.Nautilus.desktop",
+            "defaultFilter": "all"
+         }
+      },
+      "@dagimg-dot/store.vicinae.wifi-commander": {
+         "preferences": {
+            "network-cli-tool": "nmcli"
+         },
+         "entrypoints": {
+            "manage-saved-networks": {
+               "alias": "wifi:manage-saved"
+            },
+            "restart-wifi": {
+               "alias": "wifi:restart"
+            },
+            "scan-wifi": {
+               "alias": "wifi:scan"
+            },
+            "toggle-wifi-off": {
+               "alias": "wifi:off"
+            },
+            "toggle-wifi-on": {
+               "alias": "wifi:on"
+            }
+         }
+      },
+      "@sovereign/store.vicinae.awww-switcher": {
+         "preferences": {
+            "wallpaperPath": "/home/polymath/Pictures/wallpapers-2",
+            "gridRows": "4",
+            "transitionType": "random",
+            "transitionDuration": "3",
+            "transitionStep": "90",
+            "transitionFPS": "60",
+            "colorGenTool": "none",
+            "toggleVicinaeSetting": true,
+            "showImageDetails": true,
+            "postProduction": "no",
+            "leftMonitor": null,
+            "rightMonitor": null,
+            "postCommand": null
+         }
+      },
       "applications": {
          "preferences": {
-            "defaultAction": "focus",
+            "defaultAction": "launch",
             "launchPrefix": "uwsm app --",
             "paths": []
+         },
+         "entrypoints": {
+            "google-chrome": {
+               "alias": "browser"
+            },
+            "helium": {
+               "alias": "browser"
+            },
+            "org.mozilla.firefox": {
+               "alias": "browser"
+            },
+            "zen-browser": {
+               "alias": "browser"
+            }
          }
       },
       "calculator": {
          "preferences": {
             "backend": "numen"
+         }
+      },
+      "clipboard": {
+         "preferences": {
+            "monitoring": true,
+            "ignorePasswords": true,
+            "preserveTagged": true,
+            "ignoredApps": [],
+            "evictionThreshold": "2592000",
+            "eraseOnStartup": false
+         }
+      },
+      "dictation": {
+         "preferences": {
+            "model": "local:whisper-large-v3-turbo-q5_0",
+            "language": "auto",
+            "sound": true,
+            "pauseMedia": true,
+            "dictationAction": "paste"
+         }
+      },
+      "files": {
+         "preferences": {
+            "autoIndexing": false,
+            "indexingPaths": [
+               "/home/polymath"
+            ],
+            "excludedIndexingPaths": []
          }
       }
    }
