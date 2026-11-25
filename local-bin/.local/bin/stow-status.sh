@@ -379,8 +379,28 @@ emit() {
   printf "$@"
 }
 
-emit '%s%-12s %-32s %-10s %s%s\n' "$C_DIM" "PACKAGE" "TARGET" "FILES" "STATE" "$C_OFF"
-emit '%s%s%s\n' "$C_DIM" "──────────── ────────────────────────────── ────────── ─────────" "$C_OFF"
+repeat_rule() {
+  local s=""
+  printf -v s '%*s' "$1" ''
+  printf '%s' "${s// /─}"
+}
+
+pkg_w=12
+target_w=32
+for _pkg in "${!TARGET[@]}"; do
+  [[ -d "$DOTFILES_DIR/$_pkg" ]] || continue
+  _t="${TARGET[$_pkg]/#\~/$HOME}"
+  (( ${#_pkg} > pkg_w )) && pkg_w=${#_pkg}
+  (( ${#_t} > target_w )) && target_w=${#_t}
+done
+unset _pkg _t
+
+rule_w=$((pkg_w + target_w + 22))
+(( rule_w < 62 )) && rule_w=62
+FULL_RULE="$(repeat_rule "$rule_w")"
+
+emit '%s%-*s %-*s %-10s %s%s\n' "$C_DIM" "$pkg_w" "PACKAGE" "$target_w" "TARGET" "FILES" "STATE" "$C_OFF"
+emit '%s%s %s %s %s%s\n' "$C_DIM" "$(repeat_rule "$pkg_w")" "$(repeat_rule "$target_w")" "$(repeat_rule 10)" "$(repeat_rule 9)" "$C_OFF"
 
 for pkg in $(printf '%s\n' "${!TARGET[@]}" | sort); do
   [[ -d "$DOTFILES_DIR/$pkg" ]] || continue
@@ -466,7 +486,7 @@ for pkg in $(printf '%s\n' "${!TARGET[@]}" | sort); do
     state_line="${C_WARN}! partial${C_OFF}"
   fi
 
-  emit '%s%-12s %-32s %-10s %b\n' "" "$pkg" "$target" "$files" "$state_line"
+  emit '%s%-*s %-*s %-10s %b\n' "" "$pkg_w" "$pkg" "$target_w" "$target" "$files" "$state_line"
   PKG_PROBLEMS[$pkg]="$problems"
 done
 
@@ -479,7 +499,7 @@ if ! "$BRIEF"; then
   done
 fi
 
-emit '\n%s%s%s\n' "$C_DIM" "──────────────────────────────────────────────────────────────" "$C_OFF"
+emit '\n%s%s%s\n' "$C_DIM" "$FULL_RULE" "$C_OFF"
 emit '  %s✓ linked %d%s   %s! partial %d%s   %s⚠ conflict %d%s   %s⚠ absolute %d%s   %s✗ unlinked %d%s   %s✗ broken %d%s   %s- empty %d%s\n' \
   "$C_OK"   "$total_linked"   "$C_OFF" \
   "$C_WARN" "$total_partial"   "$C_OFF" \
@@ -494,7 +514,7 @@ if "$REPO_ROOT_IGNORE"; then
   emit '  %s(warn: %s/.stow-local-ignore is not read by stow — use the package dir or ~/.stow-global-ignore)%s\n' \
     "$C_WARN" "$DOTFILES_DIR" "$C_OFF"
 fi
-emit '%s%s%s\n' "$C_DIM" "──────────────────────────────────────────────────────────────" "$C_OFF"
+emit '%s%s%s\n' "$C_DIM" "$FULL_RULE" "$C_OFF"
 
 # ── Inventory ───────────────────────────────────────────────────────────────
 # The package set is derived from the repository, so every top-level directory
@@ -556,7 +576,7 @@ if ((${#INV_DOTDIRS[@]})); then
 fi
 unset _row
 
-emit '%s%s%s\n' "$C_DIM" "──────────────────────────────────────────────────────────────" "$C_OFF"
+emit '%s%s%s\n' "$C_DIM" "$FULL_RULE" "$C_OFF"
 
 rc=0
 for pkg in "${!PKG_STATE[@]}"; do
