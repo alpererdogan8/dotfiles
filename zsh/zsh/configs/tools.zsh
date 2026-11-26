@@ -21,10 +21,6 @@ if command -v zoxide > /dev/null; then
         zdharma-continuum/null
 fi
 
-zinit lucid id-as"tmuxifier-init" \
-    atload'ln -sf ${ZINIT[PLUGINS_DIR]}/tmuxifier-init $HOME/.tmuxifier; source $HOME/.tmuxifier/init.sh' for \
-    jimeh/tmuxifier
-
 # Automatically load/unload .envrc files when entering/leaving directories
 if command -v direnv > /dev/null; then
     zinit wait"0" lucid id-as"direnv-hook" for \
@@ -41,7 +37,7 @@ fi
 
 # Yazi file manager wrapper — cd to the last visited directory on exit
 if command -v yazi > /dev/null; then
-    yy() {
+    y() {
         local tmp
         tmp="$(mktemp)"
         yazi --cwd-file="$tmp" "$@"

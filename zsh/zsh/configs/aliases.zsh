@@ -6,14 +6,14 @@ function pathprepend() {
     done
 }
 
-pathprepend "$HOME/bin" "$HOME/.local/bin" "$HOME/.cargo/bin"
+pathprepend "$HOME/bin" "$HOME/.cargo/bin"  # ~/.local/bin is already added in .zshenv
 
 alias c='clear'
 alias q='exit'
 alias ..='cd ..'
 
 alias ls='eza --icons --group-directories-first'
-alias ll='eza --icons --all --long --git --group-directories-first'
+alias ll='eza --icons --all --long --group --no-quotes --time-style="+%a %b %e %H:%M:%S %Y" --group-directories-first'
 alias lt='eza --icons --tree --level=2'
 
 alias grep='rg'
@@ -45,7 +45,6 @@ if [[ -x "$(command -v nvim)" ]]; then
     alias n='nvim'
     alias vi='nvim'
     alias vim='nvim'
-    alias nvim='nvim'
     alias lvim='NVIM_APPNAME=LazyVim nvim'
 fi
 

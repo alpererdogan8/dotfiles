@@ -8,6 +8,9 @@ export VISUAL=nvim
 # launched in the session already inherits it. Duplicating it here would only
 # create a second place to forget when switching terminal emulators.
 
+# Keep PATH free of duplicates, even in nested shells
+typeset -U path PATH
+
 export PATH="$HOME/.local/share/fnm:$PATH"
 
 export GOPATH="$HOME/go"
@@ -44,9 +47,9 @@ export FZF_DEFAULT_OPTS="
 export FZF_CTRL_T_COMMAND="fd --type f --type l --hidden --follow --exclude .git --exclude node_modules"
 export FZF_CTRL_T_OPTS="--preview 'bat --color=always --style=plain {} 2>/dev/null || cat {}' --preview-window='right:50%:border-left'"
 export FZF_ALT_C_COMMAND="fd --type d --type l --hidden --follow --exclude .git --exclude node_modules --exclude .cache"
-export FZF_ALT_C_OPTS="--preview 'lsd --tree --color=always {} 2>/dev/null || ls -l --color=always {}' --preview-window='right:50%:border-left'"
+export FZF_ALT_C_OPTS="--preview 'eza --tree --level=2 --icons --color=always {} 2>/dev/null || ls -l --color=always {}' --preview-window='right:50%:border-left'"
 export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window='right:50%:wrap:border-left'"
-export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS --preview 'lsd --color=always --grid {} 2>/dev/null || ls --color=always {}' --preview-window='right:50%:border-left'"
+export _ZO_FZF_OPTS="$FZF_DEFAULT_OPTS --preview 'eza --icons --color=always {} 2>/dev/null || ls --color=always {}' --preview-window='right:50%:border-left'"
 
 # Local secrets (not tracked by git)
 for local_config in "${ZDOTDIR:-$HOME/zsh/configs}/local.zsh" "${XDG_CONFIG_HOME:-$HOME/.config}/zsh/local.zsh"; do
