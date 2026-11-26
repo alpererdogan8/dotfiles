@@ -104,7 +104,7 @@
       },
       "@sovereign/store.vicinae.awww-switcher": {
          "preferences": {
-            "wallpaperPath": "/home/polymath/Pictures/wallpapers-2",
+            "wallpaperPath": "/home/polymath/Pictures/wallpapers",
             "gridRows": "4",
             "transitionType": "random",
             "transitionDuration": "3",
