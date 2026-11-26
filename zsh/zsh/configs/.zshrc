@@ -7,6 +7,7 @@ source $ZDOTDIR/options.zsh
 source $ZDOTDIR/aliases.zsh
 source $ZDOTDIR/completions.zsh
 source $ZDOTDIR/plugins.zsh
+source $ZDOTDIR/maintenance.zsh
 source $ZDOTDIR/tools.zsh
 source $ZDOTDIR/git.zsh
 # source $ZDOTDIR/tmux.zsh
