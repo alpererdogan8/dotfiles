@@ -10,7 +10,8 @@
 | `j` / `k` (normal mode) | Navigate history in vi-mode |
 | `Ctrl+R` | Fuzzy reverse history search with fzf |
 | `Ctrl+T` | Select file with fzf (bat preview) |
-| `Alt+C` / `Ctrl+F` | Browse directories with fzf (lsd tree preview) |
+| `Alt+C` / `Ctrl+F` | Browse directories with fzf (eza tree preview) |
+| `Esc Esc` | Prepend `sudo` to the current command (OMZ sudo plugin) |
 | `Tab` | Interactive completion with fzf-tab |
 | `Tab Tab` | Navigate completion menu |
 | `cmd **<Tab>` | fzf native completion trigger (e.g. `git add **`) |
@@ -86,14 +87,24 @@
 | `c` | `clear` |
 | `q` | `exit` |
 | `..` | `cd ..` |
-| `ls` | `lsd -F --group-dirs first` |
-| `ll` | `lsd --all --header --long --group-dirs first` |
-| `grep` | `grep --color=auto` |
+| `ls` | `eza --icons --group-directories-first` |
+| `ll` | `eza --icons --all --long --group --no-quotes --time-style=... --group-directories-first` (user and group columns, `Thu Nov 26 20:12:04 2026` dates) |
+| `lt` | `eza --icons --tree --level=2` |
+| `grep` | `rg` (ripgrep; flags differ from GNU grep, use `command grep` for the original) |
 | `cat` | `bat` (syntax highlighted) |
+| `rm` | `trash` (only if installed; use `command rm` for a real delete) |
 | `n` / `vi` / `vim` | `nvim` |
 | `lvim` | nvim with LazyVim profile |
 | `lzd` | `lazydocker` |
-| `dt` | `cd ~/dotfiles` |
+| `cphist` | Copy the last command to the Wayland clipboard |
+
+### Functions
+| Function | Description |
+|:---|:---|
+| `dt` | `cd` to the dotfiles repository root |
+| `cdtmp` | `cd` into a fresh temporary directory |
+| `y` | Open yazi and `cd` to the last visited directory on exit |
+| `gb` / `glf` / `gt` | Interactive fzf git helpers (see below) |
 
 ### Tmux
 | Alias | Command |
@@ -166,10 +177,10 @@
 | `direnv allow` | Mark `.envrc` as trusted |
 | Leaving the directory | Variables are automatically unset |
 
-### thefuck
+### pay-respects
 | Command | Description |
 |:---|:---|
-| `fuck` | Automatically corrects and reruns the last failed command |
+| `f` | Corrects and reruns the last failed command (initialized by `tools.zsh`) |
 
 ### yazi (file manager)
 | Command | Description |
@@ -189,19 +200,27 @@
 | `P` (inside) | Push |
 | `p` (inside) | Pull |
 
-### tmuxifier
+### Interactive git helpers (fzf)
+| Function | Description |
+|:---|:---|
+| `gb` | Pick a local/remote branch and check it out (remote picks create a tracking branch) |
+| `glf` | Browse the git log with diff preview; Enter copies the hash |
+| `gt` | Pick a tag and show it |
+
+---
+
+## 🧹 Maintenance
+
 | Command | Description |
 |:---|:---|
-| `tmuxifier new-session <name>` | Create new session layout |
-| `tmuxifier load-session <name>` | Load a layout |
-| `tmuxifier list` | List saved layouts |
+| `zmaint` / `zup` | Update zinit and plugins, clear stale completions & starship cache, compile plugins, and rebuild `.zcompdump` |
 
 ---
 
 ## 💡 Tips
 
 > **you-should-use**: If you type a command that has an alias, the terminal will warn you.
-> Example: typing `git status` will show `zsh: Found existing alias for "git status". You should use: gss`.
+> Example: typing `cat file` shows a reminder that the `bat` alias exists. Abbreviations from `abbr.zsh` are not tracked by this plugin, only aliases from `aliases.zsh`.
 
 > **autosuggestions**: As you start typing, a dim gray suggestion appears → press `→` to accept.
 

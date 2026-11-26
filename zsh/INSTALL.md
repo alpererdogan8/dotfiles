@@ -21,8 +21,7 @@ No manual installation is required.
 | `zsh-abbr` | https://github.com/olets/zsh-abbr |
 | `zsh-history-substring-search` | https://github.com/zsh-users/zsh-history-substring-search |
 | `zsh-you-should-use` | https://github.com/MichaelAquilina/zsh-you-should-use |
-| `tmuxifier` | https://github.com/jimeh/tmuxifier |
-| OMZ: `git`, `sudo`, `command-not-found`, `docker` | https://github.com/ohmyzsh/ohmyzsh |
+| OMZ: `sudo`, `command-not-found`, `docker` | https://github.com/ohmyzsh/ohmyzsh |
 
 > Zinit itself is also automatically cloned by `plugins.zsh` if not present.
 > Source: https://github.com/zdharma-continuum/zinit
@@ -49,13 +48,6 @@ sudo dnf install -y \
 ```
 
 ### Fedora — Packages Requiring Separate Sources
-
-#### lsd (ls replacement)
-```bash
-sudo dnf copr enable atim/lsd
-sudo dnf install -y lsd
-```
-🔗 https://github.com/lsd-rs/lsd
 
 #### lazygit
 ```bash
@@ -95,12 +87,11 @@ curl -sS https://starship.rs/install.sh | sh
 ```
 🔗 https://starship.rs
 
-#### thefuck
+#### pay-respects (command corrector)
 ```bash
-sudo dnf install -y pipx
-pipx install thefuck
+cargo install pay-respects
 ```
-🔗 https://github.com/nvbn/thefuck
+🔗 https://github.com/iffse/pay-respects
 
 
 ---
@@ -112,7 +103,6 @@ pipx install thefuck
 sudo dnf install -y zsh git tmux neovim fzf fd-find ripgrep git-delta direnv eza bat
 
 # 2. COPR repos
-sudo dnf copr enable atim/lsd && sudo dnf install -y lsd
 sudo dnf copr enable atim/lazygit && sudo dnf install -y lazygit
 sudo dnf copr enable atim/yazi && sudo dnf install -y yazi
 
@@ -121,8 +111,8 @@ curl -sS https://starship.rs/install.sh | sh
 curl -fsSL https://fnm.vercel.app/install | bash
 curl -sSfL https://raw.githubusercontent.com/ajeetdsouza/zoxide/main/install.sh | sh
 
-# 4. thefuck
-sudo dnf install -y pipx && pipx install thefuck
+# 4. pay-respects (Rust must be installed)
+cargo install pay-respects
 
 # 5. Go tools (Go must be installed)
 go install github.com/jesseduffield/lazydocker@latest
@@ -143,10 +133,13 @@ exec zsh
 | `.zshenv` | ZDOTDIR and base env variables |
 | `configs/.zshrc` | Main entry point, sources other files |
 | `configs/env.zsh` | PATH and environment variables |
-| `configs/options.zsh` | Zsh options and FZF settings |
+| `configs/options.zsh` | Zsh options and history settings |
+| `configs/git.zsh` | Interactive fzf git helpers (`gb`, `glf`, `gt`) |
+| `configs/herdr.zsh` | Auto-start herdr in interactive terminals |
 | `configs/aliases.zsh` | Alias definitions |
 | `configs/abbr.zsh` | Fish-style abbreviations (zsh-abbr) |
 | `configs/completions.zsh` | Completion system settings |
 | `configs/plugins.zsh` | Zinit plugin loading |
+| `configs/maintenance.zsh` | Shell and plugin maintenance (`zmaint` / `zup`) |
 | `configs/tools.zsh` | CLI tool integrations (starship, fzf, zoxide, etc.) |
 | `configs/tmux.zsh` | Optional automatic tmux session; currently not sourced |
