@@ -23,16 +23,16 @@ y = 8
 size = 12.0
 
 [font.normal]
-family = "IoskeleyMonoTerm  Nerd Font"
+family = "IoskeleyMonoTerm Nerd Font"
 style = "SemiBold"
 
 [font.bold]
-family = "Ioskeley MonoTerm Nerd Font"
+family = "IoskeleyMonoTerm Nerd Font"
 style = "ExtraBold"
 
 [font.offset]
 x = -1
-y = 0
+y = -1
 
 [cursor]
 style = { shape = "Block", blinking = "Always" }
