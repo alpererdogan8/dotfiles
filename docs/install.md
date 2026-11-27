@@ -13,7 +13,7 @@ the binding exists, the key does nothing.
 sudo pacman -S stow git zsh fzf ripgrep fd eza bat zoxide \
   sway waybar swaylock rofi ghostty yazi tmux neovim starship btop \
   grim slurp wl-clipboard cliphist kanshi jq \
-  uwsm playerctl gnome-keyring
+  uwsm playerctl oo7-daemon
 ```
 
 SwayNC and a few others are not in the enabled repositories. With `yay`:
@@ -31,10 +31,10 @@ The Arch equivalents of the remaining Fedora packages are `kdeconnect`,
 sudo apt install stow git zsh fzf ripgrep fd-find bat zoxide \
   sway waybar swaylock rofi tmux neovim btop grim slurp \
   wl-clipboard kanshi jq \
-  uwsm playerctl gnome-keyring
+  uwsm playerctl
 ```
 
-`eza`, `cliphist`, `ghostty`, `yazi`, `starship`, `swaync` and `wezterm` come
+`eza`, `cliphist`, `ghostty`, `yazi`, `starship`, `swaync`, `oo7` and `wezterm` come
 from the distribution repositories where available, and otherwise from their
 upstream installers. SwayOSD is packaged from Debian trixie and Ubuntu Plucky
 onwards.

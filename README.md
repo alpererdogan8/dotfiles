@@ -22,7 +22,7 @@ cd ~/dotfiles
 sudo dnf install stow git zsh fzf ripgrep fd-find eza bat zoxide \
   sway waybar swaylock rofi yazi tmux neovim starship btop \
   grim slurp wl-clipboard cliphist kanshi jq \
-  uwsm playerctl gnome-keyring SwayNotificationCenter kde-connect awww
+  uwsm playerctl oo7-daemon oo7-portal SwayNotificationCenter kde-connect awww
 
 ./install.sh
 ```
