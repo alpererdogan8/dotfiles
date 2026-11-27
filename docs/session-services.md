@@ -101,3 +101,7 @@ exit 0 regardless:
 ```bash
 journalctl --user -b | grep -iE 'swayosd|kanshi'
 ```
+
+## Ly + KMSCON (Temporary Fedora 45 Workarounds)
+
+See the **Ly Display Manager** section in `CLAUDE.md` for the temporary `ly-1.5.0~rc1-1.local1.fc45` RPM patch (`dnf versionlock` on `ly` and `ly-selinux`), the `/etc/systemd/system/ly-kmsconvt@.service.d/override.conf` (`--term=xterm-256color`) drop-in, the `gcr-ssh-agent.socket` user mask, and how to check upstream and retire them once fixed in Fedora.

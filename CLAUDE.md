@@ -98,7 +98,7 @@ Waybar selects its configuration from the active Kanshi profile and active outpu
 
 The custom battery module is defined for each bar that uses it. The battery script derives watts from charge-change samples and must always emit valid JSON.
 
-Sway starts several session services from `sway/config`, including KDE Connect, SwayOSD, Awww, clipboard history, and the keyring daemon. Applications that need session tracking use `uwsm app --`; short-lived commands may run directly.
+Sway starts several session services from `sway/config`, including KDE Connect, SwayOSD, Awww, and clipboard history. Secret storage is provided by `oo7` (`oo7-daemon` and `oo7-portal`) via systemd user units rather than `gnome-keyring`. Applications that need session tracking use `uwsm app --`; short-lived commands may run directly.
 
 Kanshi is not started from `sway/config`; it runs as a systemd user service. The `systemd` package owns `systemd/user/kanshi.service`, which overrides the vendor unit in `/usr/lib/systemd/user/` because `~/.config/systemd/user` has higher load priority. Stowing the file is enough — systemd resolves the unit by name and picks the highest-priority file:
 
@@ -151,6 +151,31 @@ For the same reason the icons are `breeze-dark` rather than `AdwaitaLegacy`: the
 
 Sound reaching the speakers is a separate problem from the PipeWire volume. If `pw-play` is silent while `wpctl get-volume` shows a healthy level, the ALSA hardware mixer is the culprit: `amixer -c 0 sget Headphone` shows `0 [0%] [off]`, and a PipeWire volume of 0.9 changes nothing while the channel is off at the hardware level. Check the jack too — an empty 3.5 mm jack also sends the analog sink nowhere.
 
+## Ly Display Manager (Temporary Fedora 45 / KMSCON Workarounds)
+
+On Fedora 45, Ly runs inside `kmscon` (`ly-kmsconvt@tty2.service`) rather than the legacy kernel `fbcon` (`ly@tty2.service`), because `ly/blackhole-smooth-240x67.dur` uses 256-color gradients that kernel `fbcon` (16 colors max) cannot render.
+
+`ly-1.5.0~rc1-1.fc45` (and upstream `fairyglade/ly` through `v1.5.0`) has three KMSCON/Fedora integration issues; **two of them are temporary workarounds that future agents or reinstalls should verify against newer upstream releases and remove once fixed**:
+
+1. **Temporary — Local patched RPM (`ly-1.5.0~rc1-1.local1.fc45`) + `dnf versionlock` for PTY LED ioctl errors:**
+   - **Root cause:** Under `kmscon`, Ly's `stdin` (`fd 0`) is a PTY (`/dev/pts/X`), which rejects Linux VT LED ioctls (`KDGKBLED` / `KDSKBLED`) with `ENOTTY` (`kmscon/kmscon#391`). In `ly-1.5.0~rc1` and `1.5.0`, `setNumlock`, `updateNumlock`, and `updateCapslock` invoke `ioctl(0, KDGKBLED)` unconditionally even when `--use-kmscon-vt`, `numlock = false`, and `corner_top_right = clock` are set, pushing red `failed to set numlock` and `failed to get lock state` errors onto the login `InfoLine` and `/var/log/ly.log`. (`LD_PRELOAD` shims are not viable because `kmscon --reset-env` wipes the environment and SELinux `kmscon_t -> xdm_t` sets `AT_SECURE=1`.)
+   - **Current workaround:** Rebuilt Fedora's `ly-1.5.0~rc1-1.fc45.src.rpm` locally as `1.5.0~rc1-1.local1.fc45` (`ly` and `ly-selinux`) with a Zig patch skipping VT LED ioctls when `state.use_kmscon_vt` is true and treating `.NOTTY` (`ENOTTY`) as unsupported in `ly-core/src/interop.zig`. Both packages are pinned via `dnf versionlock` so an unpatched `1.5.0-1.fc45` upgrade does not reintroduce the bug, and `ly/config.ini` sets `corner_top_right = clock`.
+   - **Verification & retirement check for future sessions:** Before rebuilding or carrying this forward on a new install or Fedora upgrade, check `dnf versionlock list`, Fedora's available `ly` version (`dnf list --showduplicates ly`), and upstream `https://codeberg.org/fairyglade/ly` (`ly-core/src/interop.zig` and `src/main.zig`). Once upstream/Fedora ships a release (> `1.5.0`) that skips `setNumlock`/`getLockState` under `--use-kmscon-vt` or ignores `ENOTTY`, drop the pin and return to stock packages:
+     ```bash
+     sudo dnf versionlock delete ly ly-selinux
+     sudo dnf upgrade ly ly-selinux
+     ```
+
+2. **Temporary — `ly-kmsconvt@.service` `--term=xterm-256color` systemd drop-in:**
+   - **Root cause:** Fedora's vendor `/usr/lib/systemd/system/ly-kmsconvt@.service` passes `--term=linux`, causing `termbox2` to expect legacy Linux console F1–F5 sequences (`\E[[A`..`\E[[E`) while `kmscon` (`libtsm`) actually emits `xterm` F1–F5 sequences (`\EOP`..`\E[15~`).
+   - **Current workaround:** `/etc/systemd/system/ly-kmsconvt@.service.d/override.conf` overrides `ExecStart` with `--term=xterm-256color`.
+   - **Retirement check:** Inspect `/usr/lib/systemd/system/ly-kmsconvt@.service` after `ly` package updates; remove `/etc/systemd/system/ly-kmsconvt@.service.d/override.conf` once the vendor unit stops forcing `--term=linux`.
+
+3. **Intentional config (`ly/config.ini`) — `[cmd:F1]` / `[cmd:F2]` systemd power bindings:**
+   - Ly 1.5 removed `shutdown_cmd` / `restart_cmd` in favor of a raw `reboot(2)` syscall (`SYS_reboot`), which Fedora SELinux denies to `xdm_t` (`capability { sys_boot }`) and which bypasses clean systemd service shutdown. `ly/config.ini` sets `shutdown_key = null` and `restart_key = null` and binds `[cmd:F1]` (`/usr/bin/systemctl poweroff`) and `[cmd:F2]` (`/usr/bin/systemctl reboot`).
+
+Also note on SSH agent / keyring services: `oo7` (`oo7-daemon` and `oo7-portal`) provides `org.freedesktop.secrets`, while Bitwarden provides `SSH_AUTH_SOCK` (`~/.bitwarden-ssh-agent.sock` in `uwsm/env`). Mask `gcr-ssh-agent.socket` and `gcr-ssh-agent.service` (`systemctl --user mask --now gcr-ssh-agent.socket gcr-ssh-agent.service`) on Fedora so `gvfs-daemon.service` cannot pull in GCR's empty SSH agent and overwrite `SSH_AUTH_SOCK`.
+
 ## Zsh Configuration
 
 `zsh/.zshenv` sets `ZDOTDIR=$HOME/zsh/configs`. The active `.zshrc` sources files in this order:
@@ -160,9 +185,10 @@ Sound reaching the speakers is a separate problem from the PipeWire volume. If `
 3. `aliases.zsh`
 4. `completions.zsh`
 5. `plugins.zsh`
-6. `tools.zsh`
-7. `git.zsh`
-8. `herdr.zsh`
+6. `maintenance.zsh`
+7. `tools.zsh`
+8. `git.zsh`
+9. `herdr.zsh`
 
 `tmux.zsh` is present but is not currently sourced. Herdr is optional and runs only for an interactive terminal when it is installed and `HERDR_ENV` is unset.
 
