@@ -92,19 +92,15 @@ button {
     margin-right: 8px;
 }
 
-#clock,
 #custom-clock,
-#temperature,
 #custom-temperature,
 #custom-wrap,
 #network,
 #bluetooth,
 #cpu,
 #memory,
-#battery,
 #custom-battery-watt,
 #pulseaudio,
-#custom-power,
 #power-profiles-daemon,
 #custom-swaync-open-button {
     padding: 0 3px;
@@ -112,7 +108,6 @@ button {
 }
 
 /* ── Icon size ────────────────────────────────────────────────────── */
-#battery,
 #bluetooth,
 #custom-battery-watt,
 #pulseaudio,
@@ -171,9 +166,4 @@ button {
 /* ── Temperature ──────────────────────────────────────────────────── */
 #custom-temperature.critical {
     color: @col-critical;
-}
-
-/* ── Idle Inhibitor ───────────────────────────────────────────────── */
-#idle_inhibitor {
-    background-color: #2d3436;
 }

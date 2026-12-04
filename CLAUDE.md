@@ -90,11 +90,7 @@ Monitor profiles:
 
 The output names are hardware-specific and currently assume `HDMI-A-1` and `eDP-1`. The display-mode switcher is `~/.local/bin/display-mode`. Workspace assignments are synchronized by `~/.config/sway/scripts/kanshi-workspace-assign` during manual profile changes and Waybar output events.
 
-Waybar selects its configuration from the active Kanshi profile and active outputs:
-
-- `config-extend.jsonc` for HDMI-only mode
-- `config-extended.jsonc` for extended and mirror layouts
-- `config-laptop.jsonc` for laptop-only mode
+Waybar uses a single template `waybar/config.jsonc` (no `output` key, so a bar opens on every active output). `launch.sh` fills `persistent-workspaces` from the active outputs — internal `eDP*` + external: 1–5 external, 6–10 internal; single output: 1–10 on it — and writes `$XDG_RUNTIME_DIR/waybar-config.jsonc`, regenerating on output hotplug.
 
 The custom battery module is defined for each bar that uses it. The battery script derives watts from charge-change samples and must always emit valid JSON.
 
@@ -141,7 +137,7 @@ Why it is not built out of SwayNC, notify-send and Waybar, since that is the obv
 
 None of the three can watch the battery, and none of them can play a sound, so the threshold decision needs a fourth thing. A systemd timer is the smallest one available. Audio is played with `pw-play` in the unit rather than through a SwayNC `scripts` entry, which keeps `swaync/config.json` untouched and stops a failed sound from taking the notification down with it.
 
-`waybar/config*.jsonc` sets `battery.states.critical` to 30 so the bar turns red at the same moment the first notification appears. That value and `Environment=WARN` are the same threshold expressed twice; change both together.
+The bar's battery colours come from `waybar/scripts/battery-watt.sh` (red below 20%, yellow below 30%), so the `WARN=30` notification coincides with the yellow state; change both together if thresholds move.
 
 Notifications fire once per threshold per discharge, tracked in `$XDG_RUNTIME_DIR/battery-notify.stage` (`0` nothing announced, `1` warned, `2` critical). The stage is cleared only once the charge climbs back above `RESET`, which is 5 points above `WARN`. Merely being plugged in is deliberately not a reset: otherwise a battery warned about at 28% that gets plugged in for a moment and unplugged at 29% would warn again. A full charge is the only way to re-arm. The stage advances only if `notify-send` succeeded, so a session that starts before SwayNC retries on the next poll instead of swallowing the warning.
 

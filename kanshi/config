@@ -42,12 +42,14 @@ profile extend {
     output eDP-1 disable
 }
 
-# Mirror: both outputs at position 0,0 — wlroots scales the difference.
-# HDMI uses its native mode; eDP-1 follows its own native resolution.
+# Mirror: sway has no native mirroring; overlapping outputs at 0,0 just show
+# the same logical region. eDP-1 is scaled so its logical size (1366/0.708333
+# ≈ 1928x1084) covers HDMI's 1920x1080, which makes it show the whole HDMI
+# image downscaled. 0.708333 = 85/120 (sway snaps scales to 1/120 steps).
 profile mirror {
     output HDMI-A-1 enable mode 1920x1080@120Hz position 0,0
     exec swaymsg output HDMI-A-1 subpixel rgb
-    output eDP-1 enable position 0,0
+    output eDP-1 enable mode 1366x768 position 0,0 scale 0.708333
     exec swaymsg output eDP-1 subpixel rgb
 }
 
@@ -55,6 +57,6 @@ profile mirror {
 # Explicitly disables HDMI so kanshi accepts the profile switch.
 profile laptop {
     output HDMI-A-1 disable
-    output eDP-1 enable
+    output eDP-1 enable scale 1
     exec swaymsg output eDP-1 subpixel rgb
 }

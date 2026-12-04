@@ -36,7 +36,7 @@ if [[ -z "$BAT" || ! -r "$BAT/charge_now" || ! -r "$BAT/voltage_now" || ! -r "$B
   battery_unavailable
 fi
 
-now=$(date +%s)
+printf -v now '%(%s)T' -1
 c2=$(<"$BAT/charge_now")
 v2=$(<"$BAT/voltage_now")
 cap=$(<"$BAT/capacity")

@@ -5,8 +5,8 @@
 #   float-term [options] <window-title> <command> [argument...]
 #
 # Options:
-#   -t, --theme NAME   Theme to use (default: FLOAT_TERM_THEME or
-#                      "Everforest Light Med")
+#   -t, --theme NAME   Theme to use (default: float-term.theme, then
+#                      FLOAT_TERM_THEME, then "Everforest Light Med")
 #   -h, --help         Show this help
 #
 # Example:
@@ -37,8 +37,8 @@ usage() {
 usage: float-term [options] <window-title> <command> [argument...]
 
 options:
-  -t, --theme NAME   Theme to use (default: FLOAT_TERM_THEME or
-                     "Everforest Light Med")
+  -t, --theme NAME   Theme to use (default: float-term.theme, then
+                     FLOAT_TERM_THEME, then "Everforest Light Med")
   -h, --help         Show this help
 
 example:
@@ -155,6 +155,7 @@ case ${TERM_BIN##*/} in
         exec "$TERM_BIN" --title="$title" "$@"
         ;;
     wezterm)
+        # wezterm has no title flag: sway's title-based for_window rules will not match.
         exec "$TERM_BIN" start -- "$@"
         ;;
     konsole)

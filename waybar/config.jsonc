@@ -1,492 +1,198 @@
 // -*- mode: jsonc -*-
-// Dual-monitor config: HDMI bar (workspaces 1-5) + eDP bar (workspaces 6-10).
-// For laptop-only mode use config-laptop.jsonc (all 1-10 on eDP).
-// 90-bar.conf detects HDMI and loads the appropriate file automatically.
-[
-    // ── Bar 1: External monitor (HDMI-A-1) ──────────────────────────────
-    {
-        "output": "HDMI-A-1",
-        "layer": "top",
-        "position": "top",
-        "height": 26,
+// Single dynamic bar template. No "output" key: Waybar opens this bar on every
+// active output. launch.sh fills "persistent-workspaces" from the active
+// outputs and writes the result to $XDG_RUNTIME_DIR/waybar-config.jsonc.
+{
+    "layer": "top",
+    // @output@ (launch.sh inserts an "output" key here in mirror mode)
+    "position": "top",
+    "height": 26,
+    "spacing": 3,
+    "margin-top": 0,
+    "margin-bottom": 0,
+    "margin": 0,
+    "modules-left": [
+        "sway/workspaces"
+    ],
+    // ── Workspaces ───────────────────────────────────────────────────────
+    "sway/workspaces": {
+        "active-only": false,
+        "all-outputs": false,
+        "on-click": "activate",
+        "format": "{icon}",
+        "format-icons": {
+            "1": "1",
+            "2": "2",
+            "3": "3",
+            "4": "4",
+            "5": "5",
+            "6": "6",
+            "7": "7",
+            "8": "8",
+            "9": "9",
+            "10": "10",
+            "__swap": "",
+            "focused": "<span foreground='#fff'>󱓻</span>",
+            "default": "●",
+            "urgent": "<span foreground='#ff0000'>󱓻</span>"
+        },
+        "persistent-workspaces": {}, // @persistent-workspaces@ (filled in by launch.sh)
+        "sort-by-number": true
+    },
+    "modules-center": [
+        "custom/clock",
+    ],
+    // ── Clock ───────────────────────────────────────────────────────
+    "custom/clock": {
+        "exec": "$HOME/.config/waybar/scripts/clock_focus_sway.sh",
+        "return-type": "json",
+        "tooltip": true,
+    },
+    "modules-right": [
+        "group/tray",
+        "cpu",
+        "power-profiles-daemon",
+        "bluetooth",
+        "pulseaudio",
+        "network",
+        "custom/battery-watt",
+        "custom/swaync-open-button",
+    ],
+    // ── Tray Group ───────────────────────────────────────────────────────
+    "group/tray": {
+        "orientation": "horizontal",
+        "drawer": {
+            "transition-duration": 350,
+            "transition-left-to-right": true,
+            "click-to-reveal": false,
+            "start-expanded": false,
+        },
+        "modules": [
+            "custom/wrap",
+            "tray",
+            "custom/temperature",
+            "memory",
+        ]
+    },
+    "custom/wrap": {
+        "format": "",
+        "tooltip-format": "Hardware group"
+    },
+    "tray": {
         "spacing": 3,
-        "margin-top": 0,
-        "margin-bottom": 0,
-        "margin": 0,
-        "modules-left": [
-            "sway/workspaces#hdmi"
-        ],
-        // ── Workspaces ───────────────────────────────────────────────────────
-        "sway/workspaces#hdmi": {
-            "active-only": false,
-            "all-outputs": false,
-            "on-click": "activate",
-            "format": "{icon}",
-            "format-icons": {
-                "1": "1",
-                "2": "2",
-                "3": "3",
-                "4": "4",
-                "5": "5",
-                "6": "6",
-                "7": "7",
-                "8": "8",
-                "9": "9",
-                "10": "10",
-                "__swap": "",
-                "focused": "<span foreground='#fff'>󱓻</span>",
-                "default": "●",
-                "urgent": "<span foreground='#ff0000'>󱓻</span>"
-            },
-            // Workspaces 1-5 pinned to the external HDMI monitor.
-            "persistent-workspaces": {
-                "1": [
-                    "HDMI-A-1"
-                ],
-                "2": [
-                    "HDMI-A-1"
-                ],
-                "3": [
-                    "HDMI-A-1"
-                ],
-                "4": [
-                    "HDMI-A-1"
-                ],
-                "5": [
-                    "HDMI-A-1"
-                ]
-            },
-            "sort-by-number": true
-        },
-        "modules-center": [
-            "custom/clock#hdmi",
-        ],
-        // ── Clock ───────────────────────────────────────────────────────
-        "custom/clock#hdmi": {
-            "exec": "sh -c '$HOME/.config/waybar/scripts/clock_focus_sway.sh'",
-            "return-type": "json",
-            "tooltip": true,
-        },
-        "modules-right": [
-            "group/tray",
-            "cpu",
-            "power-profiles-daemon",
-            "bluetooth",
-            "pulseaudio",
-            "network",
-            "custom/battery-watt",
-            "custom/swaync-open-button",
-        ],
-        // ── Tray Group ───────────────────────────────────────────────────────
-        "group/tray": {
-            "orientation": "horizontal",
-            "drawer": {
-                "transition-duration": 350,
-                "transition-left-to-right": true,
-                "click-to-reveal": false,
-                "start-expanded": false,
-            },
-            "modules": [
-                "custom/wrap",
-                "tray",
-                "custom/temperature",
-                "memory",
-            ]
-        },
-        "custom/wrap": {
-            "format": "",
-            "tooltip-format": "Hardware group"
-        },
-        "tray": {
-            "spacing": 3,
-            "icon-size": 14,
-        },
-        "memory": {
-            "interval": 30,
-            "format": " {}%"
-        },
-        "custom/temperature": {
-            "exec": "sh -c '$HOME/.config/waybar/scripts/avg_temp.sh'",
-            "return-type": "json",
-            "interval": 5,
-            "tooltip": true,
-        },
-        // ── CPU ───────────────────────────────────────────────────────
-        "cpu": {
-            "interval": 5,
-            "format": "󰍛",
-            "max-length": 10,
-            "on-click": "$HOME/.config/waybar/scripts/float-term btop-float btop",
-            "tooltip": true
-        },
-        // ── Power Profiles ───────────────────────────────────────────────────────
-        "power-profiles-daemon": {
-            "format": "{icon}",
-            "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-            "tooltip": true,
-            "format-icons": {
-                "default": "",
-                "performance": "",
-                "balanced": "",
-                "power-saver": ""
-            }
-        },
-        // ── Bluetooth ───────────────────────────────────────────────────────
-        "bluetooth": {
-            "format": "",
-            "format-off": "󰂲",
-            "format-disabled": "󰂲",
-            "format-connected": "󰂱",
-            "format-no-controller": "",
-            "tooltip-format": "Devices connected: {num_connections}",
-            "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-            "on-click": "$HOME/.config/waybar/scripts/float-term bluetui-float $HOME/.cargo/bin/bluetui"
-        },
-        // ── Audio ───────────────────────────────────────────────────────
-        "pulseaudio": {
-            "format": "{icon}",
-            "format-bluetooth": "{icon}",
-            "format-muted": "󰝟",
-            "tooltip-format": "Volume: {volume}%",
-            "tooltip-format-bluetooth": "Bluetooth Volume {volume}%",
-            "format-icons": {
-                "headphone": "",
-                "headset": "",
-                "default": [
-                    "󰕿",
-                    "󰖀",
-                    "󰕾"
-                ]
-            },
-            "scroll-step": 1,
-            "on-click": "$HOME/.config/waybar/scripts/float-term wiremix-float wiremix",
-            "ignored-sinks": [
-                "Easy Effects Sink"
-            ]
-        },
-        // ── Network ───────────────────────────────────────────────────────
-        "network": {
-            "tooltip": true,
-            "format": "{icon}",
-            "format-ethernet": "󰈀",
-            "format-wifi": "{icon}",
-            "format-disconnected": "󰤮",
-            "tooltip-format-wifi": "{essid}  ·  {signalStrength}%\n{ipaddr}",
-            "tooltip-format-ethernet": "{ifname}  ·  {ipaddr}",
-            "tooltip-format-disconnected": "No Connection",
-            "format-icons": [
-                "󰤯",
-                "󰤟",
-                "󰤢",
-                "󰤥",
-                "󰤨"
-            ],
-            "max-length": 50,
-            "on-click": "$HOME/.config/waybar/scripts/float-term impala-float $HOME/.cargo/bin/impala-nm"
-        },
-        // ── Notifications ───────────────────────────────────────────────────────
-        "custom/battery-watt": {
-            "exec": "sh -c '$HOME/.config/waybar/scripts/battery-watt.sh'",
-            "interval": 6,
-            "return-type": "json",
-            "format": "{text}",
-            "tooltip": true,
-            "hide-empty-text": false
-        },
-        "custom/swaync-open-button": {
-            "format": "{icon}",
-            "format-icons": {
-                "notification": "<span foreground='#ff6b6b'>󰂚</span>",
-                "none": "󰂚",
-                "dnd-notification": "<span foreground='#ff6b6b'>󰂛</span>",
-                "dnd-none": "󰂛",
-                "inhibited-notification": "<span foreground='#ff6b6b'>󰂚</span>",
-                "inhibited-none": "󰂚",
-                "dnd-inhibited-notification": "<span foreground='#ff6b6b'>󰂛</span>",
-                "dnd-inhibited-none": "󰂛",
-            },
-            "return-type": "json",
-            "exec-if": "which swaync-client",
-            "exec": "swaync-client -swb",
-            "tooltip": true,
-            "on-click": "swaync-client -t -sw",
-            "on-click-right": "swaync-client -d -sw",
-            "escape": true,
+        "icon-size": 14,
+    },
+    // ── CPU ───────────────────────────────────────────────────────
+    "cpu": {
+        "interval": 5,
+        "format": "󰍛",
+        "max-length": 10,
+        "on-click": "$HOME/.config/waybar/scripts/float-term btop-float btop",
+        "tooltip": true
+    },
+    "memory": {
+        "interval": 30,
+        "format": " {}%"
+    },
+    // ── Power Profiles ───────────────────────────────────────────────────────
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
+        "tooltip": true,
+        "format-icons": {
+            "default": "",
+            "performance": "",
+            "balanced": "",
+            "power-saver": ""
         }
     },
-    // ── Bar 2: Laptop screen (eDP-1) ────────────────────────────────────
-    {
-        "output": "eDP-1",
-        "layer": "top",
-        "position": "top",
-        "height": 26,
-        "spacing": 3,
-        "margin-top": 0,
-        "margin-bottom": 0,
-        "margin": 0,
-        "modules-left": [
-            "sway/workspaces#edp"
-        ],
-        // ── Workspaces ───────────────────────────────────────────────────────
-        "sway/workspaces#edp": {
-            "active-only": false,
-            "all-outputs": false,
-            "on-click": "activate",
-            "format": "{icon}",
-            "format-icons": {
-                "1": "1",
-                "2": "2",
-                "3": "3",
-                "4": "4",
-                "5": "5",
-                "6": "6",
-                "7": "7",
-                "8": "8",
-                "9": "9",
-                "10": "10",
-                "__swap": "",
-                "focused": "<span foreground='#fff'>󱓻</span>",
-                "default": "●",
-                "urgent": "<span foreground='#ff0000'>󱓻</span>"
-            },
-            // Dual mode: 1-5 on HDMI, 6-10 on eDP.
-            // Laptop-only mode is handled by config-laptop.jsonc via 90-bar.conf.
-            "persistent-workspaces": {
-                "1": [
-                    "HDMI-A-1"
-                ],
-                "2": [
-                    "HDMI-A-1"
-                ],
-                "3": [
-                    "HDMI-A-1"
-                ],
-                "4": [
-                    "HDMI-A-1"
-                ],
-                "5": [
-                    "HDMI-A-1"
-                ],
-                "6": [
-                    "eDP-1"
-                ],
-                "7": [
-                    "eDP-1"
-                ],
-                "8": [
-                    "eDP-1"
-                ],
-                "9": [
-                    "eDP-1"
-                ],
-                "10": [
-                    "eDP-1"
-                ]
-            },
-            "sort-by-number": true
-        },
-        "modules-center": [
-            "custom/clock#edp",
-        ],
-        // ── Clock ───────────────────────────────────────────────────────
-        "custom/clock#edp": {
-            "exec": "sh -c '$HOME/.config/waybar/scripts/clock_focus_sway.sh'",
-            "return-type": "json",
-            "tooltip": true,
-        },
-        "modules-right": [
-            "group/tray",
-            "cpu#edp",
-            "power-profiles-daemon#edp",
-            "bluetooth#edp",
-            "pulseaudio#edp",
-            "network#edp",
-            "custom/battery-watt",
-            "custom/swaync-open-button#edp",
-        ],
-        // ── Tray Group ───────────────────────────────────────────────────────
-        "group/tray": {
-            "orientation": "horizontal",
-            "drawer": {
-                "transition-duration": 350,
-                "transition-left-to-right": true,
-                "click-to-reveal": false,
-                "start-expanded": false,
-            },
-            "modules": [
-                "custom/wrap",
-                "tray",
-                "custom/temperature",
-                "memory",
+    "custom/temperature": {
+        "exec": "$HOME/.config/waybar/scripts/avg_temp.sh",
+        "return-type": "json",
+        "interval": 5,
+        "tooltip": true,
+    },
+    // ── Bluetooth ───────────────────────────────────────────────────────
+    "bluetooth": {
+        "format": "",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "format-no-controller": "",
+        "tooltip-format": "Devices connected: {num_connections}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "on-click": "$HOME/.config/waybar/scripts/float-term bluetui-float $HOME/.cargo/bin/bluetui"
+    },
+    // ── Audio ───────────────────────────────────────────────────────
+    "pulseaudio": {
+        "format": "{icon}",
+        "format-bluetooth": "{icon}",
+        "format-muted": "󰝟",
+        "tooltip-format": "Volume: {volume}%",
+        "tooltip-format-bluetooth": "Bluetooth Volume {volume}%",
+        "format-icons": {
+            "headphone": "",
+            "headset": "",
+            "default": [
+                "󰕿",
+                "󰖀",
+                "󰕾"
             ]
         },
-        "custom/wrap": {
-            "format": "",
-            "tooltip-format": "Hardware group"
+        "scroll-step": 1,
+        "on-click": "$HOME/.config/waybar/scripts/float-term wiremix-float wiremix",
+        "ignored-sinks": [
+            "Easy Effects Sink"
+        ]
+    },
+    // ── Network ───────────────────────────────────────────────────────
+    "network": {
+        "tooltip": true,
+        "format": "{icon}",
+        "format-ethernet": "󰈀",
+        "format-wifi": "{icon}",
+        "format-disconnected": "󰤮",
+        "tooltip-format-wifi": "{essid}  ·  {signalStrength}%\n{ipaddr}",
+        "tooltip-format-ethernet": "{ifname}  ·  {ipaddr}",
+        "tooltip-format-disconnected": "No Connection",
+        "format-icons": [
+            "󰤯",
+            "󰤟",
+            "󰤢",
+            "󰤥",
+            "󰤨"
+        ],
+        "max-length": 50,
+        "on-click": "$HOME/.config/waybar/scripts/float-term impala-float $HOME/.cargo/bin/impala-nm"
+    },
+    // ── Battery ───────────────────────────────────────────────────────
+    "custom/battery-watt": {
+        "exec": "$HOME/.config/waybar/scripts/battery-watt.sh",
+        "interval": 6,
+        "return-type": "json",
+        "format": "{text}",
+        "tooltip": true,
+        "hide-empty-text": false
+    },
+    // ── Notifications ───────────────────────────────────────────────────────
+    "custom/swaync-open-button": {
+        "format": "{icon}",
+        "format-icons": {
+            "notification": "<span foreground='#ff6b6b'>󰂚</span>",
+            "none": "󰂚",
+            "dnd-notification": "<span foreground='#ff6b6b'>󰂛</span>",
+            "dnd-none": "󰂛",
+            "inhibited-notification": "<span foreground='#ff6b6b'>󰂚</span>",
+            "inhibited-none": "󰂚",
+            "dnd-inhibited-notification": "<span foreground='#ff6b6b'>󰂛</span>",
+            "dnd-inhibited-none": "󰂛",
         },
-        "tray": {
-            "spacing": 3,
-            "icon-size": 14,
-        },
-        // ── CPU ───────────────────────────────────────────────────────
-        "cpu#edp": {
-            "interval": 5,
-            "format": "󰍛",
-            "max-length": 10,
-            "on-click": "$HOME/.config/waybar/scripts/float-term btop-float btop",
-            "tooltip": true
-        },
-        "memory": {
-            "interval": 30,
-            "format": " {}%"
-        },
-        // ── Power Profiles ───────────────────────────────────────────────────────
-        "power-profiles-daemon#edp": {
-            "format": "{icon}",
-            "tooltip-format": "Power profile: {profile}\nDriver: {driver}",
-            "tooltip": true,
-            "format-icons": {
-                "default": "",
-                "performance": "",
-                "balanced": "",
-                "power-saver": ""
-            }
-        },
-        "custom/temperature": {
-            "exec": "sh -c '$HOME/.config/waybar/scripts/avg_temp.sh'",
-            "return-type": "json",
-            "interval": 5,
-            "tooltip": true,
-        },
-        // ── Bluetooth ───────────────────────────────────────────────────────
-        "bluetooth#edp": {
-            "format": "",
-            "format-off": "󰂲",
-            "format-disabled": "󰂲",
-            "format-connected": "󰂱",
-            "format-no-controller": "",
-            "tooltip-format": "Devices connected: {num_connections}",
-            "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-            "on-click": "$HOME/.config/waybar/scripts/float-term bluetui-float $HOME/.cargo/bin/bluetui"
-        },
-        // ── Audio ───────────────────────────────────────────────────────
-        "pulseaudio#edp": {
-            "format": "{icon}",
-            "format-bluetooth": "{icon}",
-            "format-muted": "󰝟",
-            "tooltip-format": "Volume: {volume}%",
-            "tooltip-format-bluetooth": "Bluetooth Volume {volume}%",
-            "format-icons": {
-                "headphone": "",
-                "headset": "",
-                "default": [
-                    "󰕿",
-                    "󰖀",
-                    "󰕾"
-                ]
-            },
-            "scroll-step": 1,
-            "on-click": "$HOME/.config/waybar/scripts/float-term wiremix-float wiremix",
-            "ignored-sinks": [
-                "Easy Effects Sink"
-            ]
-        },
-        // ── Network ───────────────────────────────────────────────────────
-        "network#edp": {
-            "tooltip": true,
-            "format": "{icon}",
-            "format-ethernet": "󰈀",
-            "format-wifi": "{icon}",
-            "format-disconnected": "󰤮",
-            "tooltip-format-wifi": "{essid}  ·  {signalStrength}%\n{ipaddr}",
-            "tooltip-format-ethernet": "{ifname}  ·  {ipaddr}",
-            "tooltip-format-disconnected": "No Connection",
-            "format-icons": [
-                "󰤯",
-                "󰤟",
-                "󰤢",
-                "󰤥",
-                "󰤨"
-            ],
-            "max-length": 50,
-            "on-click": "$HOME/.config/waybar/scripts/float-term impala-float $HOME/.cargo/bin/impala-nm"
-        },
-        // ── Battery ───────────────────────────────────────────────────────
-        "battery": {
-            "format": "{capacity}% {icon}",
-            "format-discharging": "{icon}",
-            "format-charging": "{icon}",
-            "format-plugged": "{icon}",
-            "format-icons": {
-                "charging": [
-                    "󱐋",
-                    "󱐋",
-                    "󱐋",
-                    "󱐋",
-                    "󱐋",
-                    "󱐋",
-                    "󱐋",
-                    "󱐋",
-                    "󱐋",
-                    "󱐋"
-                ],
-                "default": [
-                    "",
-                    "",
-                    "",
-                    "",
-                    "",
-                    "",
-                    "",
-                    "",
-                    "",
-                    ""
-                ]
-            },
-            "format-full": "",
-            "tooltip": true,
-            "tooltip-format": "{capacity}% remaining",
-            "interval": 5,
-            "states": {
-                // critical must match Environment=WARN in
-                // systemd/user/battery-notify.service: the bar turns red at
-                // the same moment the first low-battery notification appears.
-                "critical": 30,
-                "warning": 59,
-                "yellow": 69,
-                "normal": 79,
-                "high": 99,
-                "full": 100
-            }
-        },
-        "custom/battery-watt": {
-            "exec": "sh -c '$HOME/.config/waybar/scripts/battery-watt.sh'",
-            "interval": 6,
-            "return-type": "json",
-            "format": "{text}",
-            "tooltip": true,
-            "hide-empty-text": false
-        },
-        // ── Notifications ───────────────────────────────────────────────────────
-        "custom/swaync-open-button#edp": {
-            "format": "{icon}",
-            "format-icons": {
-                "notification": "<span foreground='#ff6b6b'>󰂚</span>",
-                "none": "󰂚",
-                "dnd-notification": "<span foreground='#ff6b6b'>󰂛</span>",
-                "dnd-none": "󰂛",
-                "inhibited-notification": "<span foreground='#ff6b6b'>󰂚</span>",
-                "inhibited-none": "󰂚",
-                "dnd-inhibited-notification": "<span foreground='#ff6b6b'>󰂛</span>",
-                "dnd-inhibited-none": "󰂛",
-            },
-            "return-type": "json",
-            "exec-if": "which swaync-client",
-            "exec": "swaync-client -swb",
-            "tooltip": true,
-            "on-click": "swaync-client -t -sw",
-            "on-click-right": "swaync-client -d -sw",
-            "escape": true,
-        }
-    }
-]
+        "return-type": "json",
+        "exec-if": "which swaync-client",
+        "exec": "swaync-client -swb",
+        "tooltip": true,
+        "on-click": "swaync-client -t -sw",
+        "on-click-right": "swaync-client -d -sw",
+        "escape": true,
+    },
+}
