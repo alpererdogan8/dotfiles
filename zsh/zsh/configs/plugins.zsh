@@ -1,8 +1,8 @@
 # ZINIT_HOME is exported in env.zsh
 if [[ ! -f "$ZINIT_HOME/zinit.zsh" ]]; then
   print -P "%F{yellow}Zinit not found, installing...%f"
-  command mkdir -p "$(dirname $ZINIT_HOME)"
-  command git clone https://github.com/zdharma-continuum/zinit "$ZINIT_HOME"
+  command mkdir -p "$(dirname "$ZINIT_HOME")"
+  command git clone --depth 1 https://github.com/zdharma-continuum/zinit "$ZINIT_HOME"
 fi
 
 source "${ZINIT_HOME}/zinit.zsh"
@@ -33,10 +33,12 @@ function zvm_after_init() {
     _bind_history_search
 }
 
-zinit lucid depth"1" atinit"zvm_config" atload"zvm_after_init" for \
+# --- Synchronous (pre-prompt) ---
+# ZVM invokes zvm_after_init automatically by name on init (no atload needed).
+zinit light-mode depth"1" atinit"zvm_config" for \
     jeffreytse/zsh-vi-mode
 
-zinit lucid blockf for \
+zinit light-mode depth"1" blockf for \
     zsh-users/zsh-completions
 
 autoload -Uz compinit
@@ -54,36 +56,52 @@ autoload -Uz compinit
         # 24h window restarts instead of doing a full check on every startup
         touch "$dump"
     fi
+    # Atomically rebuild .zcompdump.zwc whenever it is missing or older than .zcompdump
+    # (covers both the 24h regeneration branch and externally refreshed dumps).
+    # -U prevents aliases from aliases.zsh from being baked into the bytecode.
+    if [[ -f "$dump" && ( ! -f "${dump}.zwc" || "$dump" -nt "${dump}.zwc" ) ]]; then
+        local zwc_tmp="${dump}.tmp.$$.$RANDOM.zwc"
+        if zcompile -U "$zwc_tmp" "$dump" 2>/dev/null; then
+            command mv -f "$zwc_tmp" "${dump}.zwc" 2>/dev/null || command rm -f "$zwc_tmp" 2>/dev/null
+        else
+            command rm -f "$zwc_tmp" 2>/dev/null
+        fi
+    fi
 }
 
-zinit lucid for \
+zinit light-mode depth"1" for \
     Aloxaf/fzf-tab
 
-zinit wait"0c" lucid atload"_zsh_autosuggest_start" for \
-    zsh-users/zsh-autosuggestions
-
-zinit wait"1" lucid atload"ZSH_HIGHLIGHT_STYLES[comment]='fg=#ffffff,bold'" for \
-    zsh-users/zsh-syntax-highlighting
+# --- Turbo wait"0a": widgets & utilities before autosuggestions/highlighting ---
+# OMZP::git is intentionally not loaded: abbr.zsh covers the git shortcuts and
+# its ~150 aliases clobbered the gb helper from git.zsh.
+# OMZP::command-not-found is intentionally omitted: Fedora already provides a
+# guarded command_not_found_handler via /etc/zshrc -> /etc/profile.d/PackageKit.sh.
+# OMZP::sudo must load before zsh-syntax-highlighting so its widget is wrapped.
+zinit wait"0a" lucid light-mode for \
+    OMZP::sudo
 
 # Fish-like abbreviation system: expansions are visible in history unlike aliases
 # abbr.zsh is sourced via atload to ensure zsh-abbr is ready before definitions run
-zinit wait"1" lucid atload"source \$ZDOTDIR/abbr.zsh" for \
+zinit wait"0a" lucid light-mode depth"1" atload'source "$ZDOTDIR/abbr.zsh"' for \
     olets/zsh-abbr
 
-# Prefix-based history search with up/down arrows (Fish-like behavior)
-zinit wait"1" lucid atload'HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_FOUND="bg=cyan,fg=black,bold"; HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_NOT_FOUND="bg=red,fg=white,bold"; _bind_history_search' for \
-    zsh-users/zsh-history-substring-search
-
 # Reminds you when a shorter alias exists for the command you just typed
-zinit wait"2" lucid for \
+zinit wait"0a" lucid light-mode depth"1" for \
     MichaelAquilina/zsh-you-should-use
 
-# OMZP::git is intentionally not loaded: abbr.zsh covers the git shortcuts and
-# its ~150 aliases clobbered the gb helper from git.zsh.
-zinit wait"2" lucid for \
-    OMZP::sudo \
-    OMZP::command-not-found
+# --- Turbo wait"0b": autosuggestions ---
+zinit wait"0b" lucid light-mode depth"1" atload"_zsh_autosuggest_start" for \
+    zsh-users/zsh-autosuggestions
 
-zinit wait"3" lucid for \
+# --- Turbo wait"0c": syntax highlighting, then history-substring-search & docker ---
+zinit wait"0c" lucid light-mode depth"1" atload"ZSH_HIGHLIGHT_STYLES[comment]='fg=#ffffff,bold'" for \
+    zsh-users/zsh-syntax-highlighting
+
+# Prefix-based history search with up/down arrows (Fish-like behavior);
+# must load immediately after zsh-syntax-highlighting.
+zinit wait"0c" lucid light-mode depth"1" atload'HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_FOUND="bg=cyan,fg=black,bold"; HISTORY_SUBSTRING_SEARCH_HIGHLIGHT_NOT_FOUND="bg=red,fg=white,bold"; _bind_history_search' for \
+    zsh-users/zsh-history-substring-search
+
+zinit wait"0c" lucid light-mode for \
     OMZP::docker
-

@@ -30,7 +30,7 @@ dt() {
 }
 
 # Safe deletion — moves to trash instead of permanently removing
-[[ -x "$(command -v trash)" ]] && alias rm='trash'
+(( $+commands[trash] )) && alias rm='trash'
 
 # Copy the last executed command to the Wayland clipboard
 alias cphist='fc -ln -1 | wl-copy'
@@ -41,11 +41,11 @@ cdtmp() {
 }
 
 
-if [[ -x "$(command -v nvim)" ]]; then
+if (( $+commands[nvim] )); then
     alias n='nvim'
     alias vi='nvim'
     alias vim='nvim'
     alias lvim='NVIM_APPNAME=LazyVim nvim'
 fi
 
-[[ -x "$(command -v bat)" ]] && alias cat='bat'
+(( $+commands[bat] )) && alias cat='bat'
