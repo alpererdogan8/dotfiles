@@ -75,7 +75,7 @@ fg     = "#d3c6aa"
 # STYLE 9: Small Chevron ›
 success_symbol = "[›](bold green)"
 error_symbol = "[›](bold red)"
-vimcmd_symbol = "[‹](bold #fffffff)"
+vimcmd_symbol = "[‹](bold #ffffff)"
 
 # STYLE 10: Sword/Shield/Skull - Everforest
 # SET 1: Nerd Font
@@ -106,7 +106,7 @@ vimcmd_symbol = "[‹](bold #fffffff)"
 # STYLE 11: Double Arrow »
 # success_symbol = "[»](bold green)"
 # error_symbol = "[»](bold red)"
-# vimcmd_symbol = "[«](bold #fffffff)"
+# vimcmd_symbol = "[«](bold #ffffff)"
 
 # STYLE 12: Pointer →
 # success_symbol = "[→](bold green)"
