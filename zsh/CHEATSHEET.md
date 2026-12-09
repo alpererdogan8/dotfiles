@@ -19,9 +19,10 @@
 | `i` | Switch to vi-mode insert mode |
 | `v` (normal mode) | Edit command in `$EDITOR` |
 
-> Keybindings are loaded by zinit turbo — they become active ~1s after your
-> first keypress in a fresh shell. The fzf palette is theme-independent
-> (dark gray + muted orange) and renders identically in any terminal scheme.
+> Keybindings and deferred CLI tools are loaded by zinit turbo (`wait"0a"`..`wait"0c"`)
+> — they load asynchronously right after the first prompt renders (no multi-second
+> delay). The fzf palette is theme-independent (dark gray + muted orange) and renders
+> identically in any terminal scheme.
 
 ---
 
@@ -213,7 +214,7 @@
 
 | Command | Description |
 |:---|:---|
-| `zmaint` / `zup` | Update zinit and plugins, clear stale completions & starship cache, compile plugins, and rebuild `.zcompdump` |
+| `zmaint` / `zup` | Update zinit and plugins in parallel, clear stale completions, tool init cache & starship cache, compile plugins, and rebuild `.zcompdump` |
 
 ---
 
