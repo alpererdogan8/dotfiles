@@ -1,5 +1,25 @@
-# Stow must not deploy anything from the zsh package itself; the entries below
-# belong in the repository but are just clutter when linked into $HOME.
+# A package-local .stow-local-ignore replaces GNU Stow's built-in ignore list
+# wholesale rather than extending it, so all Stow 2.4.1 default patterns are
+# restored below alongside this package's own exclusions.
+
+# GNU Stow 2.4.1 built-in ignore patterns
+RCS
+.+,v
+CVS
+\.#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+# Escape '#' so Stow parses this as the #.*# autosave pattern, not a comment
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
 
 # Documentation for this package. It belongs in the repository, but a copy in
 # $HOME is just clutter.
