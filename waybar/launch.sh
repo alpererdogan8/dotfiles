@@ -18,6 +18,7 @@ SUB_PID_FILE="${XDG_RUNTIME_DIR:-/tmp}/waybar-launch.sub.pid"
 # start can always take the lock without disturbing unrelated subscribers.
 pkill -x waybar 2>/dev/null
 pkill -f "waybar/scripts/clock_focus_sway.sh" 2>/dev/null
+pkill -f "waybar/scripts/metrics-status.sh" 2>/dev/null
 if [[ -r $SUB_PID_FILE ]]; then
     old_sub=$(<"$SUB_PID_FILE")
     if [[ $old_sub =~ ^[0-9]+$ ]] \
@@ -111,6 +112,7 @@ start_waybar() {
     # Bar başlamadan önce eski saat-dinleyicilerini düşür; crash orphan
     # bırakmasın. pkill kendini eşleştirmez, güvenli.
     pkill -f "waybar/scripts/clock_focus_sway.sh" 2>/dev/null
+    pkill -f "waybar/scripts/metrics-status.sh" 2>/dev/null
     # Wait for the old instance to exit instead of a fixed sleep (max ~2 s).
     for i in {1..40}; do pgrep -x waybar >/dev/null || break; sleep 0.05; done
     waybar -c "$GENERATED" -s "$S" 9>&- &

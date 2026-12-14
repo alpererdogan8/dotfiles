@@ -50,11 +50,16 @@
     },
     "modules-right": [
         "group/tray",
+        "custom/temp-bar",
+        "custom/mem-bar",
         "cpu",
+        "custom/cpu-pct",
         "power-profiles-daemon",
         "bluetooth",
         "pulseaudio",
+        "custom/vol-pct",
         "network",
+        "custom/net-pct",
         "custom/battery-watt",
         "custom/swaync-open-button",
     ],
@@ -70,8 +75,8 @@
         "modules": [
             "custom/wrap",
             "tray",
-            "custom/temperature",
-            "memory",
+            "custom/temp-drawer",
+            "custom/mem-drawer",
         ]
     },
     "custom/wrap": {
@@ -90,9 +95,28 @@
         "on-click": "$HOME/.config/waybar/scripts/float-term btop-float btop",
         "tooltip": true
     },
-    "memory": {
-        "interval": 30,
-        "format": " {}%"
+    "custom/cpu-pct": {
+        "exec": "$HOME/.config/waybar/scripts/metrics-status.sh cpu",
+        "restart-interval": 2,
+        "exec-on-event": false,
+        "return-type": "json",
+        "tooltip": true,
+        "hide-empty-text": true,
+        "on-click": "$HOME/.config/waybar/scripts/float-term btop-float btop"
+    },
+    "custom/mem-drawer": {
+        "exec": "$HOME/.config/waybar/scripts/metrics-status.sh mem drawer",
+        "restart-interval": 2,
+        "return-type": "json",
+        "tooltip": true,
+        "hide-empty-text": true
+    },
+    "custom/mem-bar": {
+        "exec": "$HOME/.config/waybar/scripts/metrics-status.sh mem bar",
+        "restart-interval": 2,
+        "return-type": "json",
+        "tooltip": true,
+        "hide-empty-text": true
     },
     // ── Power Profiles ───────────────────────────────────────────────────────
     "power-profiles-daemon": {
@@ -106,11 +130,19 @@
             "power-saver": ""
         }
     },
-    "custom/temperature": {
-        "exec": "$HOME/.config/waybar/scripts/avg_temp.sh",
+    "custom/temp-drawer": {
+        "exec": "$HOME/.config/waybar/scripts/metrics-status.sh temp drawer",
+        "restart-interval": 2,
         "return-type": "json",
-        "interval": 5,
         "tooltip": true,
+        "hide-empty-text": true
+    },
+    "custom/temp-bar": {
+        "exec": "$HOME/.config/waybar/scripts/metrics-status.sh temp bar",
+        "restart-interval": 2,
+        "return-type": "json",
+        "tooltip": true,
+        "hide-empty-text": true
     },
     // ── Bluetooth ───────────────────────────────────────────────────────
     "bluetooth": {
@@ -145,6 +177,15 @@
             "Easy Effects Sink"
         ]
     },
+    "custom/vol-pct": {
+        "exec": "$HOME/.config/waybar/scripts/metrics-status.sh vol",
+        "restart-interval": 2,
+        "exec-on-event": false,
+        "return-type": "json",
+        "tooltip": true,
+        "hide-empty-text": true,
+        "on-click": "$HOME/.config/waybar/scripts/float-term wiremix-float wiremix"
+    },
     // ── Network ───────────────────────────────────────────────────────
     "network": {
         "tooltip": true,
@@ -165,10 +206,20 @@
         "max-length": 50,
         "on-click": "$HOME/.config/waybar/scripts/float-term impala-float $HOME/.cargo/bin/impala-nm"
     },
+    "custom/net-pct": {
+        "exec": "$HOME/.config/waybar/scripts/metrics-status.sh net",
+        "restart-interval": 2,
+        "exec-on-event": false,
+        "return-type": "json",
+        "tooltip": true,
+        "hide-empty-text": true,
+        "on-click": "$HOME/.config/waybar/scripts/float-term impala-float $HOME/.cargo/bin/impala-nm"
+    },
     // ── Battery ───────────────────────────────────────────────────────
     "custom/battery-watt": {
         "exec": "$HOME/.config/waybar/scripts/battery-watt.sh",
-        "interval": 6,
+        "interval": 15,
+        "signal": 8,
         "return-type": "json",
         "format": "{text}",
         "tooltip": true,

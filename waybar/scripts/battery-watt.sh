@@ -144,4 +144,10 @@ watts=$(calc_watts 2>/dev/null || true)
 tooltip="${cap}% remaining"
 [[ -n "$watts" ]] && tooltip="${cap}% remaining\\n${watts} W"
 
-printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$icon" "$tooltip" "$class"
+METRICS_STATE="${XDG_RUNTIME_DIR:-/tmp}/waybar-metrics-toggle"
+text="$icon"
+if [[ -r "$METRICS_STATE" && "$(<"$METRICS_STATE")" == "1" ]]; then
+  text="${icon} ${cap}%"
+fi
+
+printf '{"text":"%s","tooltip":"%s","class":"%s"}\n' "$text" "$tooltip" "$class"

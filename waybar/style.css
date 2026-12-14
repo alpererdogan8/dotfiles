@@ -93,17 +93,30 @@ button {
 }
 
 #custom-clock,
-#custom-temperature,
+#temperature,
+#custom-temp-drawer,
+#custom-temp-bar,
 #custom-wrap,
 #network,
 #bluetooth,
 #cpu,
 #memory,
+#custom-mem-drawer,
+#custom-mem-bar,
 #custom-battery-watt,
 #pulseaudio,
 #power-profiles-daemon,
 #custom-swaync-open-button {
     padding: 0 3px;
+    color: @fg;
+}
+
+#custom-cpu-pct,
+#custom-vol-pct,
+#custom-net-pct {
+    padding: 0 3px 0 0;
+    margin-left: -2px;
+    font-size: 13.5px;
     color: @fg;
 }
 
@@ -115,7 +128,11 @@ button {
 #custom-swaync-open-button,
 #custom-wrap,
 #memory,
-#custom-temperature {
+#custom-mem-drawer,
+#custom-mem-bar,
+#temperature,
+#custom-temp-drawer,
+#custom-temp-bar {
     font-size: 13.5px;
 }
 
@@ -164,6 +181,8 @@ button {
 }
 
 /* ── Temperature ──────────────────────────────────────────────────── */
-#custom-temperature.critical {
+#temperature.critical,
+#custom-temp-drawer.critical,
+#custom-temp-bar.critical {
     color: @col-critical;
 }
