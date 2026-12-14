@@ -153,7 +153,7 @@
         "format-no-controller": "",
         "tooltip-format": "Devices connected: {num_connections}",
         "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
-        "on-click": "$HOME/.config/waybar/scripts/float-term bluetui-float $HOME/.cargo/bin/bluetui"
+        "on-click": "$HOME/.config/waybar/scripts/float-term bluetui-float bluetui"
     },
     // ── Audio ───────────────────────────────────────────────────────
     "pulseaudio": {
@@ -204,7 +204,7 @@
             "󰤨"
         ],
         "max-length": 50,
-        "on-click": "$HOME/.config/waybar/scripts/float-term impala-float $HOME/.cargo/bin/impala-nm"
+        "on-click": "$HOME/.config/waybar/scripts/float-term impala-float impala-nm"
     },
     "custom/net-pct": {
         "exec": "$HOME/.config/waybar/scripts/metrics-status.sh net",
@@ -213,7 +213,7 @@
         "return-type": "json",
         "tooltip": true,
         "hide-empty-text": true,
-        "on-click": "$HOME/.config/waybar/scripts/float-term impala-float $HOME/.cargo/bin/impala-nm"
+        "on-click": "$HOME/.config/waybar/scripts/float-term impala-float impala-nm"
     },
     // ── Battery ───────────────────────────────────────────────────────
     "custom/battery-watt": {

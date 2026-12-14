@@ -11,7 +11,7 @@
 #
 # Example:
 #   float-term btop-float btop
-#   float-term --theme "Everforest Dark Hard" bluetui-float "$HOME/.cargo/bin/bluetui"
+#   float-term --theme "Everforest Dark Hard" bluetui-float bluetui
 #
 # Note: <window-title> must match the for_window rules in
 # sway/config.d/50-waybar-float-windows.conf.
@@ -43,7 +43,7 @@ options:
 
 example:
   float-term btop-float btop
-  float-term --theme "Everforest Dark Hard" bluetui-float "$HOME/.cargo/bin/bluetui"
+  float-term --theme "Everforest Dark Hard" bluetui-float bluetui
 EOF
 }
 
@@ -89,6 +89,21 @@ fi
 
 title=$1
 shift
+
+# Ensure Cargo/local binaries (~/.cargo/bin on Fedora) and system binaries
+# (/usr/bin on Arch) are both in PATH when spawned from Waybar's systemd scope.
+export PATH="$PATH:$HOME/.cargo/bin:$HOME/.local/bin"
+
+# Fall back cleanly when impala-nm is installed under its newer wlctl name
+# (AUR wlctl-bin) or the stock iwd impala package.
+if [[ ${1:-} == "impala-nm" ]] && ! command -v impala-nm >/dev/null 2>&1; then
+    for fallback in wlctl impala; do
+        if command -v "$fallback" >/dev/null 2>&1; then
+            set -- "$fallback" "${@:2}"
+            break
+        fi
+    done
+fi
 
 # ── Find the terminal ──────────────────────────────────────────────────────
 detect_terminal() {

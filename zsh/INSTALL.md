@@ -30,6 +30,19 @@ No manual installation is required.
 
 ## 📦 Manual Installation Required
 
+### Arch Linux (pacman + AUR)
+
+Every CLI tool except `pay-respects` is in the official `[core]` / `[extra]` repositories:
+
+```bash
+sudo pacman -S --needed \
+    zsh git tmux neovim fzf fd ripgrep git-delta direnv eza bat \
+    lazygit lazydocker yazi zoxide fnm starship
+
+# Optional command corrector (AUR)
+yay -S --needed pay-respects-bin
+```
+
 ### Fedora (dnf)
 
 ```bash
