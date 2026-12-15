@@ -1,7 +1,8 @@
 #background-opacity = 0.98
 
 background-opacity = 1
-background-blur = true
+background-blur = false
+# font-family = OpenMono Nerd
 font-family = IoskeleyMonoTerm Nerd Font
 # font-family = "JetBrainsMono Nerd Font"
 font-style = SemiBold
