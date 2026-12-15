@@ -23,11 +23,11 @@ hide_edge_borders none
 # `hide_edge_borders none` ayarını geri uyguladığı için bayat durumu da sil.
 exec_always rm -f /tmp/sway-hide-edge-state
 
-default_border pixel 2
-default_floating_border pixel 2
+default_border pixel 1
+default_floating_border pixel 1 
 
-for_window [app_id="^.*"] border pixel 2
-for_window [class="^.*"] border pixel 2
+for_window [app_id="^.*"] border pixel 1
+for_window [class="^.*"] border pixel 1
 
 # Vicinae runs as a regular floating window (layer-shell is disabled in its
 # settings). Sticky keeps it on screen across workspace switches, and focus
@@ -43,10 +43,10 @@ client.focused   #7c8b9a #7c8b9a #1e1e1e #7c8b9a #7c8b9a
 
 # client.focused   #b8b8b8 #b8b8b8 #b8b8b8 #b8b8b8 #b8b8b8
 client.unfocused #55606b #2b2b2b #8b98a5 #55606b #55606b
-bindsym $mod+alt+f exec ~/dotfiles/sway/scripts/toggle-hide-edge.sh
+bindsym $mod+alt+f exec ~/.config/sway/scripts/toggle-hide-edge.sh
 
 ### Autostart
-exec uwsm app -- /usr/bin/kdeconnectd
+#exec uwsm app -- /usr/bin/kdeconnectd
 exec uwsm app -- kdeconnect-indicator
 exec uwsm app -- swayosd-server
 exec uwsm app -- awww-daemon
@@ -54,12 +54,12 @@ exec uwsm app -s b -- vicinae server
 # exec uwsm app -- $HOME/.local/bin/autotiling-rs
 # exec_always uwsm app -- $HOME/.local/bin/autotiling-rs
 
-# cliphist stores an entry on every clipboard change
-exec wl-paste --watch cliphist store
+# Clipboard history is monitored by vicinae server (alt+v)
+# exec wl-paste --watch cliphist store
 
 ### Idle configuration
-# Handled by /usr/share/sway/config.d/20-swayidle.conf.
-# Override with ~/.config/sway/config.d/20-swayidle.conf.
+# Handled by /usr/share/sway/config.d/90-swayidle.conf.
+# Override with ~/.config/sway/config.d/90-swayidle.conf.
 
 ### Input configuration
 # sway has no wildcard for input identifiers and ignores a mismatch silently,

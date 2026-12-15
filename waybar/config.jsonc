@@ -239,7 +239,6 @@
             "dnd-inhibited-none": "󰂛",
         },
         "return-type": "json",
-        "exec-if": "which swaync-client",
         "exec": "swaync-client -swb",
         "tooltip": true,
         "on-click": "swaync-client -t -sw",

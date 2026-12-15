@@ -11,5 +11,10 @@ status=$?
 # Rofi returns 10 for kb-custom-1. The leading ! makes the binding run only
 # after Alt and V are released, so the next Rofi instance can grab the keys.
 case "$status" in
-    10) exec "$HOME/.local/bin/clipboard-menu" ;;
+    10)
+        if command -v vicinae >/dev/null 2>&1; then
+            exec uwsm app -- vicinae vicinae://launch/clipboard/history
+        fi
+        exec "$HOME/.local/bin/clipboard-menu"
+        ;;
 esac
