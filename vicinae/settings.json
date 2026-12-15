@@ -42,7 +42,7 @@
          "shadow_size": 1
       },
       "compact_mode": {
-         "enabled": true
+         "enabled": false
       },
       "floating_status_bar": true,
       "layer_shell": {
@@ -52,10 +52,15 @@
       }
    },
    "favorites": [
+      "@Gelei/store.vicinae.bluetooth:devices",
+      "@Gelei/store.vicinae.bluetooth:scan",
       "applications:helium"
    ],
    "providers": {
       "@Gelei/store.vicinae.bluetooth": {
+         "preferences": {
+            "connectionToggleable": true
+         },
          "entrypoints": {
             "bluetooth-off": {
                "alias": "bt:off"
@@ -72,6 +77,11 @@
             "scan": {
                "alias": "bt:scan"
             }
+         }
+      },
+      "@HarshNarayanJha/store.vicinae.timer": {
+         "preferences": {
+            "presets": "5m Tea, 25m Pomodoro"
          }
       },
       "@c4n4m1/store.vicinae.zoxide-recent-directories": {
@@ -102,21 +112,32 @@
             }
          }
       },
+      "@knoopx/store.vicinae.github": {
+         "preferences": {
+            "numberOfResults": "50",
+            "defaultIssueFilter": "my",
+            "defaultRepositoryFilter": "my"
+         }
+      },
       "@sovereign/store.vicinae.awww-switcher": {
          "preferences": {
             "wallpaperPath": "/home/polymath/Pictures/wallpapers",
             "gridRows": "4",
             "transitionType": "random",
-            "transitionDuration": "3",
+            "transitionDuration": "1",
             "transitionStep": "90",
             "transitionFPS": "60",
             "colorGenTool": "none",
             "toggleVicinaeSetting": true,
             "showImageDetails": true,
-            "postProduction": "no",
-            "leftMonitor": null,
-            "rightMonitor": null,
-            "postCommand": null
+            "postProduction": "no"
+         }
+      },
+      "@tadassuksteris/store.vicinae.prompt-deck": {
+         "preferences": {
+            "provider": "openai",
+            "model": "gpt-4o-mini",
+            "enableHistory": true
          }
       },
       "applications": {
@@ -126,6 +147,9 @@
             "paths": []
          },
          "entrypoints": {
+            "dev.prettymux.app": {
+               "enabled": false
+            },
             "google-chrome": {
                "alias": "browser"
             },
@@ -171,6 +195,15 @@
                "/home/polymath"
             ],
             "excludedIndexingPaths": []
+         }
+      },
+      "snippets": {
+         "preferences": {
+            "enabled": true,
+            "undo": true,
+            "layout": "",
+            "prePasteDelay": "0",
+            "keyDelay": "2"
          }
       }
    }
